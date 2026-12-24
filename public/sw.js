@@ -1,9 +1,10 @@
-const CACHE_NAME = 'fala-thales-v1';
+const SHELL_CACHE = 'fala-thales-shell-v3';
+const ASSETS_CACHE = 'fala-thales-assets-v1';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css',
-  '/app.js',
+  '/styles.css?v=2',
+  '/app.js?v=2',
   '/catalog.json',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
@@ -15,15 +16,20 @@ const SHELL_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting()),
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.all(
+        SHELL_ASSETS.map((url) => cache.add(new Request(url, { cache: 'no-cache' }))),
+      ),
+    ).then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener('activate', (event) => {
+  const keep = new Set([SHELL_CACHE, ASSETS_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+        keys.filter((key) => !keep.has(key)).map((key) => caches.delete(key)),
       ),
     ).then(() => self.clients.claim()),
   );
@@ -43,7 +49,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/icons/')
   ) {
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
+      caches.open(ASSETS_CACHE).then((cache) =>
         cache.match(request).then((cached) => {
           if (cached) return cached;
           return fetch(request).then((resp) => {
@@ -58,13 +64,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for shell / catalog so updates roll out cleanly
+  // Network-first bypassing stale HTTP cache for shell / catalog
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-cache' })
       .then((resp) => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          caches.open(SHELL_CACHE).then((cache) => cache.put(request, clone));
         }
         return resp;
       })

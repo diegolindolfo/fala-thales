@@ -49,7 +49,9 @@ app.use(
         filePath.endsWith('sw.js') ||
         filePath.endsWith('manifest.webmanifest') ||
         filePath.endsWith('index.html') ||
-        filePath.endsWith('catalog.json')
+        filePath.endsWith('catalog.json') ||
+        filePath.endsWith('app.js') ||
+        filePath.endsWith('styles.css')
       ) {
         res.setHeader('Cache-Control', 'no-cache');
       } else {

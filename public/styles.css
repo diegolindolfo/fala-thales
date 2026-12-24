@@ -384,6 +384,17 @@ button:focus-visible {
   transform: scale(1.06);
 }
 
+.board-grid.is-busy .pad:not(.is-playing) {
+  opacity: 0.42;
+  pointer-events: none;
+  cursor: default;
+}
+
+.board-grid.is-busy .pad.is-playing {
+  pointer-events: none;
+  cursor: default;
+}
+
 .pad-visual {
   position: relative;
   display: flex;

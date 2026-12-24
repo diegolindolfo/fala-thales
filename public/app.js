@@ -11,6 +11,8 @@ const THEME_COLORS = {
 let catalog = null;
 let activeCategory = 'falar';
 let playToken = 0;
+let isSpeaking = false;
+let lockTimer = null;
 let activeItemId = null;
 let activePadEl = null;
 
@@ -46,8 +48,49 @@ function ensureAudioContext() {
   return audioCtx;
 }
 
+function clearLockTimer() {
+  if (lockTimer !== null) {
+    clearTimeout(lockTimer);
+    lockTimer = null;
+  }
+}
+
+function setLockFailsafe(ms, token) {
+  clearLockTimer();
+  lockTimer = setTimeout(() => {
+    finishPlayback(token);
+  }, ms);
+}
+
+function syncBoardLock() {
+  boardGrid.classList.toggle('is-busy', isSpeaking);
+  for (const pad of boardGrid.querySelectorAll('.pad')) {
+    if (isSpeaking && pad.dataset.itemId !== activeItemId) {
+      pad.setAttribute('aria-disabled', 'true');
+    } else {
+      pad.removeAttribute('aria-disabled');
+    }
+  }
+}
+
+function finishPlayback(token) {
+  if (token !== playToken) return;
+  clearLockTimer();
+  if (currentSource) {
+    currentSource.onended = null;
+    currentSource = null;
+  }
+  fallbackAudio.onended = null;
+  fallbackAudio.onerror = null;
+  fallbackAudio.onloadedmetadata = null;
+  isSpeaking = false;
+  clearActiveVisuals();
+  syncBoardLock();
+}
+
 function stopCurrentPlayback() {
   playToken += 1;
+  clearLockTimer();
   if (currentSource) {
     try {
       currentSource.onended = null;
@@ -59,12 +102,17 @@ function stopCurrentPlayback() {
     currentSource = null;
   }
   try {
+    fallbackAudio.onended = null;
+    fallbackAudio.onerror = null;
+    fallbackAudio.onloadedmetadata = null;
     fallbackAudio.pause();
     fallbackAudio.currentTime = 0;
   } catch {
     // ignore
   }
+  isSpeaking = false;
   clearActiveVisuals();
+  syncBoardLock();
 }
 
 function clearActiveVisuals() {
@@ -147,18 +195,20 @@ async function prefetchCategory(categoryId) {
 }
 
 async function playItem(item, padEl) {
+  if (isSpeaking) return;
   ensureAudioContext();
-  // Always stop the previous sound BEFORE starting the new one
-  stopCurrentPlayback();
-  const myToken = playToken;
 
+  const myToken = ++playToken;
+  isSpeaking = true;
   setSpeakingVisuals(item, padEl);
+  syncBoardLock();
+  setLockFailsafe(10000, myToken);
 
   const ctx = audioCtx;
   if (ctx) {
     const buffer = await loadAudioBuffer(item.audioUrl);
     if (myToken !== playToken) {
-      return; // superseded by a newer tap
+      return;
     }
     if (buffer) {
       if (ctx.state === 'suspended') {
@@ -171,12 +221,10 @@ async function playItem(item, padEl) {
       src.buffer = buffer;
       src.connect(ctx.destination);
       src.onended = () => {
-        if (myToken === playToken) {
-          currentSource = null;
-          clearActiveVisuals();
-        }
+        finishPlayback(myToken);
       };
       currentSource = src;
+      setLockFailsafe(Math.ceil((buffer.duration + 0.8) * 1000), myToken);
       src.start(0);
       return;
     }
@@ -185,20 +233,19 @@ async function playItem(item, padEl) {
   // Fallback to single shared HTMLAudioElement
   if (myToken !== playToken) return;
   fallbackAudio.src = item.audioUrl;
-  fallbackAudio.onended = () => {
-    if (myToken === playToken) {
-      clearActiveVisuals();
+  fallbackAudio.onloadedmetadata = () => {
+    if (myToken === playToken && Number.isFinite(fallbackAudio.duration)) {
+      setLockFailsafe(Math.ceil((fallbackAudio.duration + 0.8) * 1000), myToken);
     }
+  };
+  fallbackAudio.onended = () => {
+    finishPlayback(myToken);
   };
   fallbackAudio.onerror = () => {
-    if (myToken === playToken) {
-      clearActiveVisuals();
-    }
+    finishPlayback(myToken);
   };
   fallbackAudio.play().catch(() => {
-    if (myToken === playToken) {
-      clearActiveVisuals();
-    }
+    finishPlayback(myToken);
   });
 }
 
@@ -314,6 +361,7 @@ function renderBoard(categoryId) {
   });
   boardGrid.innerHTML = '';
   boardGrid.appendChild(frag);
+  syncBoardLock();
 }
 
 function selectCategory(categoryId, updateHash = false) {
@@ -331,7 +379,7 @@ function selectCategory(categoryId, updateHash = false) {
   if (updateHash && location.hash !== `#${categoryId}`) {
     history.replaceState(null, '', `#${categoryId}`);
   }
-  if (!currentSource && fallbackAudio.paused) {
+  if (!isSpeaking) {
     captionText.textContent = 'Toque em uma figura';
   }
   renderBoard(categoryId);
@@ -342,6 +390,13 @@ function selectCategory(categoryId, updateHash = false) {
 stopBtn.addEventListener('click', () => {
   stopCurrentPlayback();
   captionText.textContent = 'Toque em uma figura';
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && isSpeaking) {
+    stopCurrentPlayback();
+    captionText.textContent = 'Toque em uma figura';
+  }
 });
 
 window.addEventListener('hashchange', () => {
@@ -390,7 +445,7 @@ async function boot() {
   }
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
 }
 
