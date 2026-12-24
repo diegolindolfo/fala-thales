@@ -17,12 +17,31 @@ let activeItemId = null;
 let activePadEl = null;
 
 // Single-channel Web Audio engine with HTMLAudio fallback
+const MAX_DECODED_BUFFERS = 32;
 let audioCtx = null;
 let currentSource = null;
 const bufferCache = new Map();
 const pendingBuffers = new Map();
 const fallbackAudio = new Audio();
 fallbackAudio.preload = 'auto';
+
+function getCachedBuffer(url) {
+  if (!bufferCache.has(url)) return null;
+  const buf = bufferCache.get(url);
+  bufferCache.delete(url);
+  bufferCache.set(url, buf);
+  return buf;
+}
+
+function setCachedBuffer(url, buf) {
+  if (bufferCache.has(url)) {
+    bufferCache.delete(url);
+  } else if (bufferCache.size >= MAX_DECODED_BUFFERS) {
+    const oldestKey = bufferCache.keys().next().value;
+    bufferCache.delete(oldestKey);
+  }
+  bufferCache.set(url, buf);
+}
 
 const boardGrid = document.getElementById('board-grid');
 const dockList = document.getElementById('dock-list');
@@ -36,13 +55,20 @@ const STAR_SVG =
   '<svg class="letter-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.86 5.8 6.4.93-4.63 4.52 1.09 6.37L12 16.8l-5.72 3.02 1.09-6.37-4.63-4.52 6.4-.93L12 2.2z"/></svg>';
 
 function ensureAudioContext() {
+  try {
+    if ('audioSession' in navigator) {
+      navigator.audioSession.type = 'playback';
+    }
+  } catch {
+    // ignore unsupported audioSession environments
+  }
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) {
       audioCtx = new Ctx();
     }
   }
-  if (audioCtx && audioCtx.state === 'suspended') {
+  if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
     audioCtx.resume().catch(() => {});
   }
   return audioCtx;
@@ -141,8 +167,9 @@ function setSpeakingVisuals(item, padEl) {
 }
 
 async function loadAudioBuffer(url) {
-  if (bufferCache.has(url)) {
-    return bufferCache.get(url);
+  const cached = getCachedBuffer(url);
+  if (cached) {
+    return cached;
   }
   if (pendingBuffers.has(url)) {
     return pendingBuffers.get(url);
@@ -158,7 +185,7 @@ async function loadAudioBuffer(url) {
     })
     .then((arr) => ctx.decodeAudioData(arr))
     .then((decoded) => {
-      bufferCache.set(url, decoded);
+      setCachedBuffer(url, decoded);
       pendingBuffers.delete(url);
       return decoded;
     })
@@ -187,7 +214,7 @@ async function prefetchCategory(categoryId) {
       const arr = await res.arrayBuffer();
       if (myPrefetch !== prefetchToken || !audioCtx) continue;
       const buf = await audioCtx.decodeAudioData(arr);
-      bufferCache.set(item.audioUrl, buf);
+      setCachedBuffer(item.audioUrl, buf);
     } catch {
       // ignore transient network errors; audio loads on demand
     }
@@ -211,7 +238,7 @@ async function playItem(item, padEl) {
       return;
     }
     if (buffer) {
-      if (ctx.state === 'suspended') {
+      if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
         await ctx.resume().catch(() => {});
       }
       if (myToken !== playToken) {
@@ -266,6 +293,7 @@ function renderDock() {
       img.height = 32;
       img.className = 'dock-icon-img';
       img.decoding = 'async';
+      img.draggable = false;
       btn.appendChild(img);
     } else {
       const badge = document.createElement('span');
@@ -312,6 +340,7 @@ function createPadElement(item, index) {
     mini.height = 42;
     mini.className = 'letter-mini-emoji';
     mini.decoding = 'async';
+    mini.draggable = false;
     tile.appendChild(mini);
 
     if (item.featured) {
@@ -329,6 +358,7 @@ function createPadElement(item, index) {
     img.height = 108;
     img.className = 'pad-emoji';
     img.decoding = 'async';
+    img.draggable = false;
     if (index < 6) {
       img.fetchPriority = 'high';
     }
@@ -428,10 +458,50 @@ window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
 });
 
+// Block accidental long-press native image/context menus on touch devices
+document.addEventListener('contextmenu', (e) => {
+  if (e.target instanceof Element && e.target.closest('.pad, .dock-tab, .topbar')) {
+    e.preventDefault();
+  }
+});
+
+let warmupStarted = false;
+
+function scheduleOfflineWarmup() {
+  if (warmupStarted || !catalog) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  warmupStarted = true;
+
+  setTimeout(async () => {
+    const urls = new Set();
+    for (const cat of catalog.categories) {
+      if (cat.iconUrl) urls.add(cat.iconUrl);
+    }
+    for (const item of catalog.items) {
+      if (item.emojiUrl) urls.add(item.emojiUrl);
+      if (item.audioUrl) urls.add(item.audioUrl);
+    }
+    for (const url of urls) {
+      while (isSpeaking) {
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      try {
+        await fetch(url, { priority: 'low' });
+      } catch {
+        // ignore offline/transient errors; retries on demand
+      }
+    }
+  }, 3500);
+}
+
 // First-touch AudioContext unlock for iOS Safari
 document.addEventListener('pointerdown', () => ensureAudioContext(), { once: true, passive: true });
 
 async function boot() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
+  }
+
   try {
     const res = await fetch('/catalog.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -439,13 +509,10 @@ async function boot() {
     renderDock();
     const initial = location.hash.replace('#', '').trim() || catalog.categories[0].id;
     selectCategory(initial, false);
+    scheduleOfflineWarmup();
   } catch (err) {
     console.error('Erro ao carregar catálogo:', err);
     boardGrid.innerHTML = '<p class="loading-note">Não foi possível carregar as figuras. Recarregue a página.</p>';
-  }
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
 }
 
