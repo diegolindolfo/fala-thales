@@ -473,6 +473,11 @@ function scheduleOfflineWarmup() {
   warmupStarted = true;
 
   setTimeout(async () => {
+    // Espera o SW assumir a página, senão os arquivos não vão para o Cache Storage
+    const sw = navigator.serviceWorker;
+    if (sw && !sw.controller) {
+      await new Promise((r) => sw.addEventListener('controllerchange', r, { once: true }));
+    }
     const urls = new Set();
     for (const cat of catalog.categories) {
       if (cat.iconUrl) urls.add(cat.iconUrl);

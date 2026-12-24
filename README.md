@@ -7,7 +7,7 @@ Aplicativo web progressivo (PWA), mobile-first e com fricção zero, criado para
 ## Funcionalidades
 
 - **Navegação direta e tátil:** fileiras limpas de emojis 3D sem excesso de botões ou texto.
-- **Áudio instantâneo sem sobreposição:** clicar em uma nova figura interrompe imediatamente o som anterior antes de tocar o próximo (via Web Audio API com fallback em `HTMLAudioElement`).
+- **Áudio sem sobreposição:** cada frase toca até o fim e outros toques são ignorados nesse intervalo; o botão de parar interrompe (via Web Audio API com fallback em `HTMLAudioElement`).
 - **Offline e instalável (PWA):** Service Worker com cache dos ícones, catálogo, emojis em WebP e 104 áudios em MP3 (~2,99 MB no total), pronto para instalar no Android e no iOS.
 - **Conforto sensorial:** volume normalizado em `-16 LUFS`, paleta acolhedora e suporte a `prefers-reduced-motion`.
 
