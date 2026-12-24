@@ -1,0 +1,10 @@
+.git/
+.env*
+raw_audio/
+scripts/
+*.wav
+.cache/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
