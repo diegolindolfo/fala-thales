@@ -4,6 +4,7 @@ layer gentle sensory-safe SFX, normalize loudness, encode lightweight mono MP3s,
 
 import argparse
 import base64
+import hashlib
 import json
 import math
 import os
@@ -595,6 +596,12 @@ def get_duration(path: Path) -> float:
     return float(out)
 
 
+def versioned(url: str) -> str:
+    """Acrescenta o hash do conteúdo, para um arquivo regravado ganhar URL nova."""
+    digest = hashlib.sha256((ROOT / "public" / url.lstrip("/")).read_bytes()).hexdigest()[:8]
+    return f"{url}?v={digest}"
+
+
 def build_public_catalog(catalog_src: dict):
     categories = []
     for cat in catalog_src["categories"]:
@@ -606,7 +613,7 @@ def build_public_catalog(catalog_src: dict):
         }
         if cat["iconType"] == "emoji":
             ekey = key_from_folder(cat["iconFolder"])
-            c["iconUrl"] = f"/emojis/{ekey}.webp"
+            c["iconUrl"] = versioned(f"/emojis/{ekey}.webp")
         else:
             c["iconText"] = cat["iconText"]
         categories.append(c)
@@ -623,8 +630,8 @@ def build_public_catalog(catalog_src: dict):
             "category": it["category"],
             "label": it["label"],
             "phrase": it["phrase"].replace("<laugh>", "").replace("<chuckle>", "").replace("...", " ").strip(),
-            "emojiUrl": f"/emojis/{ekey}.webp",
-            "audioUrl": f"/audio/{it['id']}.mp3",
+            "emojiUrl": versioned(f"/emojis/{ekey}.webp"),
+            "audioUrl": versioned(f"/audio/{it['id']}.mp3"),
         }
         # Clean extra double spaces in displayed caption
         entry["phrase"] = re.sub(r"\s+", " ", entry["phrase"]).strip()

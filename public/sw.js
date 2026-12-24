@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'fala-thales-shell-v4';
+const SHELL_CACHE = 'fala-thales-shell-v5';
 const ASSETS_CACHE = 'fala-thales-assets-v1';
 const SHELL_ASSETS = [
   '/',
@@ -96,16 +96,31 @@ self.addEventListener('fetch', (event) => {
         const rangeHeader = url.pathname.startsWith('/audio/')
           ? request.headers.get('Range')
           : null;
-        let cached = await cache.match(cacheKey);
-        if (cached) {
-          return rangeHeader ? buildRangeResponse(cached, rangeHeader) : cached;
+        const reply = (res) => (rangeHeader ? buildRangeResponse(res, rangeHeader) : res);
+        const cached = await cache.match(cacheKey);
+        if (cached) return reply(cached);
+
+        let resp;
+        try {
+          resp = await fetch(cacheKey);
+        } catch (err) {
+          // Offline logo após uma atualização: a versão antiga é melhor que silêncio
+          const old = await cache.match(cacheKey, { ignoreSearch: true });
+          if (old) return reply(old);
+          throw err;
         }
-        const resp = await fetch(cacheKey);
-        if (resp && resp.status === 200) {
+        if (resp.status !== 200) return resp;
+
+        try {
           await cache.put(cacheKey, resp.clone());
-          return rangeHeader ? buildRangeResponse(resp, rangeHeader) : resp;
+          // Remove as versões anteriores do mesmo arquivo
+          for (const key of await cache.keys(cacheKey, { ignoreSearch: true })) {
+            if (key.url !== cacheKey.url) await cache.delete(key);
+          }
+        } catch {
+          // Sem espaço no aparelho: entrega o arquivo mesmo assim
         }
-        return resp;
+        return reply(resp);
       }),
     );
     return;
