@@ -65,7 +65,7 @@
       "label": "Não",
       "phrase": "Não, obrigado.",
       "emojiUrl": "/emojis/thumbs-down.webp?v=8f3f6c93",
-      "audioUrl": "/audio/nao.mp3?v=2b41a35e"
+      "audioUrl": "/audio/nao.mp3?v=3f4e9c43"
     },
     {
       "id": "oi",
@@ -81,7 +81,7 @@
       "label": "Tchau",
       "phrase": "Tchau! Até logo!",
       "emojiUrl": "/emojis/raising-hands.webp?v=434d1c03",
-      "audioUrl": "/audio/tchau.mp3?v=db3af290"
+      "audioUrl": "/audio/tchau.mp3?v=eb04d1f5"
     },
     {
       "id": "por-favor",
@@ -89,7 +89,7 @@
       "label": "Por favor",
       "phrase": "Por favor!",
       "emojiUrl": "/emojis/folded-hands.webp?v=19656b25",
-      "audioUrl": "/audio/por-favor.mp3?v=c691718f"
+      "audioUrl": "/audio/por-favor.mp3?v=c1f701ee"
     },
     {
       "id": "obrigado",
@@ -113,7 +113,7 @@
       "label": "Cadê?",
       "phrase": "Cadê? Onde está?",
       "emojiUrl": "/emojis/red-question-mark.webp?v=5925c868",
-      "audioUrl": "/audio/cade.mp3?v=fd23b2aa"
+      "audioUrl": "/audio/cade.mp3?v=2788928d"
     },
     {
       "id": "vamos",
@@ -137,7 +137,7 @@
       "label": "Espera",
       "phrase": "Espera um pouquinho!",
       "emojiUrl": "/emojis/raised-hand.webp?v=ea15422b",
-      "audioUrl": "/audio/espera.mp3?v=6b67fe72"
+      "audioUrl": "/audio/espera.mp3?v=f238094f"
     },
     {
       "id": "ajuda",
@@ -153,7 +153,7 @@
       "label": "Água",
       "phrase": "Quero água, por favor!",
       "emojiUrl": "/emojis/cup-with-straw.webp?v=ee51c5e8",
-      "audioUrl": "/audio/agua.mp3?v=64308450"
+      "audioUrl": "/audio/agua.mp3?v=db2b4425"
     },
     {
       "id": "comer",
@@ -185,7 +185,7 @@
       "label": "Brincar",
       "phrase": "Vamos brincar?",
       "emojiUrl": "/emojis/teddy-bear.webp?v=2164a3cf",
-      "audioUrl": "/audio/brincar.mp3?v=f67cb9cf"
+      "audioUrl": "/audio/brincar.mp3?v=afa96a62"
     },
     {
       "id": "dormir",
@@ -201,7 +201,7 @@
       "label": "Mais",
       "phrase": "Quero mais, por favor!",
       "emojiUrl": "/emojis/plus.webp?v=49612d5e",
-      "audioUrl": "/audio/mais.mp3?v=5526eb2f"
+      "audioUrl": "/audio/mais.mp3?v=1735384d"
     },
     {
       "id": "acabou",
@@ -233,7 +233,7 @@
       "label": "Livro",
       "phrase": "Vamos ler um livrinho?",
       "emojiUrl": "/emojis/open-book.webp?v=1fd1124f",
-      "audioUrl": "/audio/livro.mp3?v=82f5d10b"
+      "audioUrl": "/audio/livro.mp3?v=114263af"
     },
     {
       "id": "passear",
@@ -241,7 +241,7 @@
       "label": "Passear",
       "phrase": "Quero passear lá fora!",
       "emojiUrl": "/emojis/sun.webp?v=8bb5b4c7",
-      "audioUrl": "/audio/passear.mp3?v=8e4f5c6a"
+      "audioUrl": "/audio/passear.mp3?v=d1494eab"
     },
     {
       "id": "feliz",
@@ -249,7 +249,7 @@
       "label": "Feliz",
       "phrase": "Estou muito feliz! Eba!",
       "emojiUrl": "/emojis/grinning-face-with-big-eyes.webp?v=593a8cde",
-      "audioUrl": "/audio/feliz.mp3?v=67709b6d"
+      "audioUrl": "/audio/feliz.mp3?v=5b138871"
     },
     {
       "id": "triste",
@@ -257,7 +257,7 @@
       "label": "Triste",
       "phrase": "Estou triste. Quero colo.",
       "emojiUrl": "/emojis/crying-face.webp?v=d955432c",
-      "audioUrl": "/audio/triste.mp3?v=4209c60e"
+      "audioUrl": "/audio/triste.mp3?v=0beddd65"
     },
     {
       "id": "bravo",
@@ -265,7 +265,7 @@
       "label": "Bravo",
       "phrase": "Estou bravo! Respira fundo.",
       "emojiUrl": "/emojis/pouting-face.webp?v=aeba1cc6",
-      "audioUrl": "/audio/bravo.mp3?v=589792ca"
+      "audioUrl": "/audio/bravo.mp3?v=0f7a79f8"
     },
     {
       "id": "medo",
@@ -273,7 +273,7 @@
       "label": "Medo",
       "phrase": "Estou com medo. Fica comigo?",
       "emojiUrl": "/emojis/fearful-face.webp?v=40013dcd",
-      "audioUrl": "/audio/medo.mp3?v=5015375e"
+      "audioUrl": "/audio/medo.mp3?v=33d39197"
     },
     {
       "id": "dodoi",
@@ -281,7 +281,7 @@
       "label": "Dodói",
       "phrase": "Está doendo aqui. Dodói.",
       "emojiUrl": "/emojis/face-with-thermometer.webp?v=807b0b74",
-      "audioUrl": "/audio/dodoi.mp3?v=a84140dc"
+      "audioUrl": "/audio/dodoi.mp3?v=47c8af75"
     },
     {
       "id": "sono",
@@ -289,7 +289,7 @@
       "label": "Sono",
       "phrase": "Estou com sono. Que preguiça!",
       "emojiUrl": "/emojis/yawning-face.webp?v=73d799b1",
-      "audioUrl": "/audio/sono.mp3?v=2d6e790b"
+      "audioUrl": "/audio/sono.mp3?v=544b7314"
     },
     {
       "id": "fome",
@@ -297,7 +297,7 @@
       "label": "Fome",
       "phrase": "Estou com fome! Hmmm!",
       "emojiUrl": "/emojis/face-savoring-food.webp?v=09b14ead",
-      "audioUrl": "/audio/fome.mp3?v=1cbe96a4"
+      "audioUrl": "/audio/fome.mp3?v=b6cdc7f9"
     },
     {
       "id": "te-amo",
@@ -313,7 +313,7 @@
       "label": "Uau",
       "phrase": "Uau! Que surpresa legal!",
       "emojiUrl": "/emojis/star-struck.webp?v=094d90ea",
-      "audioUrl": "/audio/surpresa.mp3?v=09595da5"
+      "audioUrl": "/audio/surpresa.mp3?v=77752d8e"
     },
     {
       "id": "calma",
@@ -321,7 +321,7 @@
       "label": "Calma",
       "phrase": "Tudo bem, estou calmo.",
       "emojiUrl": "/emojis/relieved-face.webp?v=1e6d1d18",
-      "audioUrl": "/audio/calma.mp3?v=421e0e7f"
+      "audioUrl": "/audio/calma.mp3?v=55b3b0ed"
     },
     {
       "id": "beijo",
@@ -355,7 +355,7 @@
       "label": "Bola",
       "phrase": "Bê! Bê de bola!",
       "emojiUrl": "/emojis/soccer-ball.webp?v=7a6e2348",
-      "audioUrl": "/audio/letra-b.mp3?v=4a9426ed",
+      "audioUrl": "/audio/letra-b.mp3?v=93eaf6dc",
       "letter": "B",
       "tileColor": "b"
     },
@@ -365,7 +365,7 @@
       "label": "Cachorro",
       "phrase": "Cê! Cê de cachorro!",
       "emojiUrl": "/emojis/dog-face.webp?v=273d0e74",
-      "audioUrl": "/audio/letra-c.mp3?v=ade4dad9",
+      "audioUrl": "/audio/letra-c.mp3?v=95ad86ca",
       "letter": "C",
       "tileColor": "c"
     },
@@ -375,7 +375,7 @@
       "label": "Dinossauro",
       "phrase": "Dê! Dê de dinossauro!",
       "emojiUrl": "/emojis/t-rex.webp?v=766ece63",
-      "audioUrl": "/audio/letra-d.mp3?v=dd41ab11",
+      "audioUrl": "/audio/letra-d.mp3?v=7a06c1f1",
       "letter": "D",
       "tileColor": "d"
     },
@@ -395,7 +395,7 @@
       "label": "Foca",
       "phrase": "Éfe! Éfe de foca!",
       "emojiUrl": "/emojis/seal.webp?v=99d065ec",
-      "audioUrl": "/audio/letra-f.mp3?v=3d23f38d",
+      "audioUrl": "/audio/letra-f.mp3?v=e4f65b6c",
       "letter": "F",
       "tileColor": "f"
     },
@@ -405,7 +405,7 @@
       "label": "Gato",
       "phrase": "Gê! Gê de gato!",
       "emojiUrl": "/emojis/cat-face.webp?v=bc7e73c0",
-      "audioUrl": "/audio/letra-g.mp3?v=9f62cb5d",
+      "audioUrl": "/audio/letra-g.mp3?v=57c68bca",
       "letter": "G",
       "tileColor": "g"
     },
@@ -415,7 +415,7 @@
       "label": "Hipopótamo",
       "phrase": "Agá! Agá de hipopótamo!",
       "emojiUrl": "/emojis/hippopotamus.webp?v=26f527fa",
-      "audioUrl": "/audio/letra-h.mp3?v=6e89543c",
+      "audioUrl": "/audio/letra-h.mp3?v=414044ea",
       "letter": "H",
       "tileColor": "h"
     },
@@ -445,7 +445,7 @@
       "label": "Kiwi",
       "phrase": "Cá! Cá de kiwi!",
       "emojiUrl": "/emojis/kiwi-fruit.webp?v=748a42d5",
-      "audioUrl": "/audio/letra-k.mp3?v=5ac617b5",
+      "audioUrl": "/audio/letra-k.mp3?v=7bf5dedc",
       "letter": "K",
       "tileColor": "k"
     },
@@ -465,7 +465,7 @@
       "label": "Macaco",
       "phrase": "Ême! Ême de macaco!",
       "emojiUrl": "/emojis/monkey-face.webp?v=83ecf718",
-      "audioUrl": "/audio/letra-m.mp3?v=c07a386d",
+      "audioUrl": "/audio/letra-m.mp3?v=7437a24c",
       "letter": "M",
       "tileColor": "m"
     },
@@ -495,7 +495,7 @@
       "label": "Pato",
       "phrase": "Pê! Pê de pato!",
       "emojiUrl": "/emojis/duck.webp?v=ac6bc562",
-      "audioUrl": "/audio/letra-p.mp3?v=714c9e8d",
+      "audioUrl": "/audio/letra-p.mp3?v=7f43fc60",
       "letter": "P",
       "tileColor": "p"
     },
@@ -505,7 +505,7 @@
       "label": "Queijo",
       "phrase": "Quê! Quê de queijo!",
       "emojiUrl": "/emojis/cheese-wedge.webp?v=fa69f671",
-      "audioUrl": "/audio/letra-q.mp3?v=9a925164",
+      "audioUrl": "/audio/letra-q.mp3?v=19c70fd7",
       "letter": "Q",
       "tileColor": "q"
     },
@@ -515,7 +515,7 @@
       "label": "Rato",
       "phrase": "Érre! Érre de rato!",
       "emojiUrl": "/emojis/mouse-face.webp?v=2527f84f",
-      "audioUrl": "/audio/letra-r.mp3?v=d1a80205",
+      "audioUrl": "/audio/letra-r.mp3?v=3b24a523",
       "letter": "R",
       "tileColor": "r"
     },
@@ -525,7 +525,7 @@
       "label": "Sapo",
       "phrase": "Ésse! Ésse de sapo!",
       "emojiUrl": "/emojis/frog.webp?v=7612b649",
-      "audioUrl": "/audio/letra-s.mp3?v=a10334e0",
+      "audioUrl": "/audio/letra-s.mp3?v=ab665c3e",
       "letter": "S",
       "tileColor": "s"
     },
@@ -556,7 +556,7 @@
       "label": "Vaca",
       "phrase": "Vê! Vê de vaca!",
       "emojiUrl": "/emojis/cow-face.webp?v=0f03fd57",
-      "audioUrl": "/audio/letra-v.mp3?v=a7c1199c",
+      "audioUrl": "/audio/letra-v.mp3?v=7c48f7bb",
       "letter": "V",
       "tileColor": "v"
     },
@@ -566,7 +566,7 @@
       "label": "Waffle",
       "phrase": "Dáblio! Dáblio de waffle!",
       "emojiUrl": "/emojis/waffle.webp?v=8c6ea64e",
-      "audioUrl": "/audio/letra-w.mp3?v=2475b6c0",
+      "audioUrl": "/audio/letra-w.mp3?v=b476f18f",
       "letter": "W",
       "tileColor": "w"
     },
@@ -576,7 +576,7 @@
       "label": "Xícara",
       "phrase": "Xis! Xis de xícara!",
       "emojiUrl": "/emojis/teacup-without-handle.webp?v=3e2ab7e3",
-      "audioUrl": "/audio/letra-x.mp3?v=f2578873",
+      "audioUrl": "/audio/letra-x.mp3?v=cd598357",
       "letter": "X",
       "tileColor": "x"
     },
@@ -586,7 +586,7 @@
       "label": "Ioiô",
       "phrase": "Ípsilon! Ípsilon de ioiô!",
       "emojiUrl": "/emojis/yo-yo.webp?v=6eff2eb9",
-      "audioUrl": "/audio/letra-y.mp3?v=7c532f03",
+      "audioUrl": "/audio/letra-y.mp3?v=adc83663",
       "letter": "Y",
       "tileColor": "y"
     },
@@ -596,7 +596,7 @@
       "label": "Zebra",
       "phrase": "Zê! Zê de zebra!",
       "emojiUrl": "/emojis/zebra.webp?v=074e530f",
-      "audioUrl": "/audio/letra-z.mp3?v=ec8bc8e4",
+      "audioUrl": "/audio/letra-z.mp3?v=e8d603d3",
       "letter": "Z",
       "tileColor": "z"
     },
@@ -622,7 +622,7 @@
       "label": "Dois",
       "phrase": "Dois! Um, dois!",
       "emojiUrl": "/emojis/keycap-2.webp?v=da3fd917",
-      "audioUrl": "/audio/num-2.mp3?v=d2bec82f"
+      "audioUrl": "/audio/num-2.mp3?v=62530267"
     },
     {
       "id": "num-3",
@@ -630,7 +630,7 @@
       "label": "Três",
       "phrase": "Três! Um, dois, três!",
       "emojiUrl": "/emojis/keycap-3.webp?v=471d1ef9",
-      "audioUrl": "/audio/num-3.mp3?v=a25fc3d9"
+      "audioUrl": "/audio/num-3.mp3?v=94e54fca"
     },
     {
       "id": "num-4",
@@ -638,7 +638,7 @@
       "label": "Quatro",
       "phrase": "Quatro!",
       "emojiUrl": "/emojis/keycap-4.webp?v=0afe500f",
-      "audioUrl": "/audio/num-4.mp3?v=f84c2594"
+      "audioUrl": "/audio/num-4.mp3?v=20558f39"
     },
     {
       "id": "num-5",
@@ -702,7 +702,7 @@
       "label": "Cachorro",
       "phrase": "Au au! Au au! Olha o cachorro!",
       "emojiUrl": "/emojis/dog-face.webp?v=273d0e74",
-      "audioUrl": "/audio/cachorro.mp3?v=614bbef9"
+      "audioUrl": "/audio/cachorro.mp3?v=5b82bbc0"
     },
     {
       "id": "gato",
@@ -726,7 +726,7 @@
       "label": "Leão",
       "phrase": "Roaar! Olha o leão!",
       "emojiUrl": "/emojis/lion.webp?v=c9d3dbf3",
-      "audioUrl": "/audio/leao.mp3?v=fb0bfb8a"
+      "audioUrl": "/audio/leao.mp3?v=fd66b1ab"
     },
     {
       "id": "pato",
@@ -734,7 +734,7 @@
       "label": "Pato",
       "phrase": "Quá quá quá! O patinho!",
       "emojiUrl": "/emojis/duck.webp?v=ac6bc562",
-      "audioUrl": "/audio/pato.mp3?v=66f5b9c2"
+      "audioUrl": "/audio/pato.mp3?v=ac748d36"
     },
     {
       "id": "sapo",
@@ -742,7 +742,7 @@
       "label": "Sapo",
       "phrase": "Coaxá! Webit! Pula, sapinho!",
       "emojiUrl": "/emojis/frog.webp?v=7612b649",
-      "audioUrl": "/audio/sapo.mp3?v=491dfeff"
+      "audioUrl": "/audio/sapo.mp3?v=dc240b0c"
     },
     {
       "id": "pintinho",
@@ -750,7 +750,7 @@
       "label": "Pintinho",
       "phrase": "Piu piu piu! O pintinho!",
       "emojiUrl": "/emojis/hatching-chick.webp?v=409b0961",
-      "audioUrl": "/audio/pintinho.mp3?v=75ba2dcf"
+      "audioUrl": "/audio/pintinho.mp3?v=7404f476"
     },
     {
       "id": "cavalo",
@@ -758,7 +758,7 @@
       "label": "Cavalo",
       "phrase": "Hiiiin! Pocotó, pocotó! O cavalo!",
       "emojiUrl": "/emojis/horse-face.webp?v=9dd7eb01",
-      "audioUrl": "/audio/cavalo.mp3?v=c9cbd682"
+      "audioUrl": "/audio/cavalo.mp3?v=92ff5172"
     },
     {
       "id": "porco",
@@ -766,7 +766,7 @@
       "label": "Porco",
       "phrase": "Oinc oinc! O porquinho!",
       "emojiUrl": "/emojis/pig-face.webp?v=f0420201",
-      "audioUrl": "/audio/porco.mp3?v=a825e2a4"
+      "audioUrl": "/audio/porco.mp3?v=ab6f09d9"
     },
     {
       "id": "macaco",
@@ -774,7 +774,7 @@
       "label": "Macaco",
       "phrase": "Uh uh, áh áh! Olha o macaquinho!",
       "emojiUrl": "/emojis/monkey-face.webp?v=83ecf718",
-      "audioUrl": "/audio/macaco.mp3?v=63644dc1"
+      "audioUrl": "/audio/macaco.mp3?v=4fcb9a7f"
     },
     {
       "id": "carro",
@@ -838,7 +838,7 @@
       "label": "Tambor",
       "phrase": "Tum tum tá! Vamos tocar tambor!",
       "emojiUrl": "/emojis/drum.webp?v=17ae5eb2",
-      "audioUrl": "/audio/tambor.mp3?v=c31df8ed"
+      "audioUrl": "/audio/tambor.mp3?v=4c3e06d4"
     },
     {
       "id": "papai-noel",
@@ -854,7 +854,7 @@
       "label": "Árvore",
       "phrase": "Ho ho ho! Olha a árvore de Natal que linda!",
       "emojiUrl": "/emojis/christmas-tree.webp?v=65d290ac",
-      "audioUrl": "/audio/arvore-natal.mp3?v=20dd61bb"
+      "audioUrl": "/audio/arvore-natal.mp3?v=c0274b12"
     },
     {
       "id": "presente",
@@ -934,7 +934,7 @@
       "label": "Carinho",
       "phrase": "Um abraço quentinho de Natal para você, Thales!",
       "emojiUrl": "/emojis/sparkling-heart.webp?v=c6303172",
-      "audioUrl": "/audio/coracao-natal.mp3?v=569ba755"
+      "audioUrl": "/audio/coracao-natal.mp3?v=2baebf2a"
     }
   ]
 }

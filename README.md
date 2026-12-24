@@ -62,6 +62,12 @@ python3 scripts/generate_audio.py
 python3 scripts/slice_all_verified.py
 ```
 
+Para só nivelar o volume e atualizar os hashes do `catalog.json` (sem API key, basta `ffmpeg`), inclusive depois de trocar um áudio ou emoji à mão:
+
+```bash
+python3 scripts/generate_audio.py --relevel
+```
+
 ## Publicar no Firebase Hosting
 
 Requer `FIREBASE_SERVICE_ACCOUNT_JSON` (com permissão de deploy no Hosting) e Python com `cryptography`:

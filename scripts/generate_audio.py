@@ -10,6 +10,7 @@ import math
 import os
 import random
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -34,6 +35,8 @@ AUDIO_OUT.mkdir(parents=True, exist_ok=True)
 TTS_MODEL = os.environ.get("TTS_MODEL", "gemini-3.8-flash-tts")
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 SR = 24000
+TARGET_LUFS = -16.0
+TOLERANCE_LU = 1.0
 
 
 def key_from_folder(folder: str) -> str:
@@ -516,29 +519,68 @@ def find_split_segments(samples: list[int], sr: int, expected_n: int) -> tuple[l
     return segs, info
 
 
+def measure_lufs(path: Path) -> float:
+    log = subprocess.run(
+        ["ffmpeg", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    ).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
+def encode_leveled(src: Path, mp3_out: Path):
+    """Codifica src em MP3 perto de TARGET_LUFS com ganho + limitador.
+
+    O loudnorm em uma passada erra em clipes de 1-2 s. Cada tentativa parte de
+    src, então há uma única codificação com perdas sobre a origem."""
+    gain = 0.0
+    for _ in range(6):
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(src),
+            "-af", f"volume={gain:.2f}dB,alimiter=limit=0.79:level=false",
+            "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", "-ar", str(SR),
+            str(mp3_out),
+        ], check=True)
+        error = TARGET_LUFS - measure_lufs(mp3_out)
+        if error <= TOLERANCE_LU:
+            return
+        gain += error
+    print(f"[VOLUME] {mp3_out.name}: ainda {error:.1f} LU abaixo do alvo")
+
+
+def relevel_existing():
+    """Nivela os MP3s já publicados (não precisa de API key nem de raw_audio/)."""
+    changed = 0
+    for mp3 in sorted(AUDIO_OUT.glob("*.mp3")):
+        if measure_lufs(mp3) >= TARGET_LUFS - TOLERANCE_LU:
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            original = Path(td) / mp3.name
+            shutil.copy(mp3, original)
+            encode_leveled(original, mp3)
+        changed += 1
+    print(f"[VOLUME] {changed} MP3s ajustados")
+
+
 def encode_mp3(voice_wav: Path, mp3_out: Path, sfx_kind: str | None = None):
-    if sfx_kind:
-        sfx_wav = make_sfx_wav(sfx_kind)
-        # Gentle intro SFX followed slightly overlapped with voice (voice starts at 240ms)
-        cmd = [
-            "ffmpeg", "-y", "-v", "error",
-            "-i", str(sfx_wav),
-            "-i", str(voice_wav),
-            "-filter_complex",
-            "[0:a]volume=0.85[s];[1:a]adelay=240|240[v];[s][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-2:LRA=9[out]",
-            "-map", "[out]",
-            "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", "-ar", str(SR),
-            str(mp3_out),
-        ]
-    else:
-        cmd = [
-            "ffmpeg", "-y", "-v", "error",
-            "-i", str(voice_wav),
-            "-af", "loudnorm=I=-16:TP=-2:LRA=9",
-            "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", "-ar", str(SR),
-            str(mp3_out),
-        ]
-    subprocess.run(cmd, check=True)
+    with tempfile.TemporaryDirectory() as td:
+        mixed = Path(td) / "mixed.wav"
+        if sfx_kind:
+            sfx_wav = make_sfx_wav(sfx_kind)
+            # Gentle intro SFX followed slightly overlapped with voice (voice starts at 240ms)
+            inputs = [
+                "-i", str(sfx_wav),
+                "-i", str(voice_wav),
+                "-filter_complex",
+                "[0:a]volume=0.85[s];[1:a]adelay=240|240[v];[s][v]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-2:LRA=9[out]",
+                "-map", "[out]",
+            ]
+        else:
+            inputs = ["-i", str(voice_wav), "-af", "loudnorm=I=-16:TP=-2:LRA=9"]
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", *inputs, "-ac", "1", "-ar", str(SR), str(mixed)],
+            check=True,
+        )
+        encode_leveled(mixed, mp3_out)
 
 
 def process_batch(name: str, items: list[dict], speakers: list[dict] | None, single_voice: str | None, api_key: str, allow_bisect: bool = True) -> dict:
@@ -654,7 +696,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke-natal", action="store_true", help="Only run natal batch first")
     ap.add_argument("--only", type=str, help="Run only comma-separated batch names")
+    ap.add_argument("--relevel", action="store_true", help="Level existing MP3s and rewrite catalog.json (no API key)")
     args = ap.parse_args()
+
+    if args.relevel:
+        relevel_existing()
+        build_public_catalog(json.loads(CATALOG_SRC.read_text(encoding="utf-8")))
+        return
 
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
